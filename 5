@@ -1,0 +1,77 @@
+PRICE_COFFEE = 120
+PRICE_TEA = 80
+PRICE_JUICE = 100
+PRICE_WATER = 50
+PRICE_LEMONADE = 90
+
+WIDTH = 40
+
+def framed(text, width=WIDTH):
+    """Печатает строку в двойной рамке, как в примере задания."""
+    print("╔" + "═" * width + "╗")
+    print("║" + text.center(width) + "║")
+    print("╚" + "═" * width + "╝")
+
+def porcii(n):
+    if n % 10 == 1 and n % 100 != 11:
+        return "порция"
+    if 2 <= n % 10 <= 4 and not 11 <= n % 100 <= 14:
+        return "порции"
+    return "порций"
+
+framed("☕ МЕНЮ КАФЕ ☕")
+print("1 - Кофе     ☕  120 рублей")
+print("2 - Чай      🧋   80 рублей")
+print("3 - Сок      🧃  100 рублей")
+print("4 - Вода     💧   50 рублей")
+print("5 - Лимонад  🥤   90 рублей")
+
+choice = input("\nВыберите напиток (номер 1-5 или название): ").strip().lower()
+name, price = None, 0
+
+match choice:
+    case "1" | "кофе":
+        name, price = "Кофе ☕", PRICE_COFFEE
+    case "2" | "чай":
+        name, price = "Чай 🧋", PRICE_TEA
+    case "3" | "сок":
+        name, price = "Сок 🧃", PRICE_JUICE
+    case "4" | "вода":
+        name, price = "Вода 💧", PRICE_WATER
+    case "5" | "лимонад":
+        name, price = "Лимонад 🥤", PRICE_LEMONADE
+    case _:
+        print("❌ Ошибка: такого напитка нет в меню")
+        print("Доступные напитки: кофе, чай, сок, вода, лимонад")
+
+if name:
+    count_str = input("Количество порций: ").strip()
+    if not count_str.isdigit() or int(count_str) < 1:
+        print("Ошибка: количество порций должно быть целым числом не меньше 1")
+    else:
+        count = int(count_str)
+        total = price * count
+
+        discount_code = input("Код скидки (если есть, иначе Enter): ").strip().upper()
+        discount = 0
+        match discount_code:
+            case "STUDENT10":
+                discount = 10
+            case "HAPPY20":
+                discount = 20
+
+        if discount:
+            total = total * (100 - discount) // 100
+
+        print()
+        framed("🧾 ВАШ ЧЕК 🧾")
+        print(f"Напиток:            {name}")
+        print(f"Цена за порцию:     {price} руб.")
+        print(f"Количество:         {count} {porcii(count)}")
+        print(f"Сумма:              {price * count} руб.")
+        if discount:
+            print(f"Скидка {discount_code}:    {discount}%")
+        else:
+            print("Скидка:             нет")
+        print("─" * WIDTH)
+        print(f"💰 ИТОГО К ОПЛАТЕ:  {total} руб.")
